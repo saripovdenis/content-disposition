@@ -357,6 +357,10 @@ function pencode(char: string): string {
 function qstring(val: unknown): string {
   const str = String(val);
 
+  if (str.indexOf('"') === -1 && str.indexOf('\\') === -1) {
+    return '"' + str + '"';
+  }
+
   return '"' + str.replace(QUOTE_REGEXP, '\\$1') + '"';
 }
 
