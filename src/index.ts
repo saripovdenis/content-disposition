@@ -85,22 +85,40 @@ export function parse(header: string): ContentDisposition {
 
         if (index < len && header.charCodeAt(index) === DQUOTE) {
           index++;
+          const valueStart = index;
 
-          let value = '';
           while (index < len) {
-            const code = header.charCodeAt(index++);
+            const code = header.charCodeAt(index);
             if (code === DQUOTE) {
-              index = parseToken(header, index, len);
+              const value = header.slice(valueStart, index);
+              index = parseToken(header, index + 1, len);
               if (parameters[key] === undefined) parameters[key] = value;
               continue parameter;
             }
 
-            if (code === BSLASH && index < len) {
-              value += header[index++];
-              continue;
-            }
+            if (code === BSLASH) break;
 
-            value += String.fromCharCode(code);
+            index++;
+          }
+
+          if (index < len) {
+            let value = header.slice(valueStart, index);
+
+            while (index < len) {
+              const code = header.charCodeAt(index++);
+              if (code === DQUOTE) {
+                index = parseToken(header, index, len);
+                if (parameters[key] === undefined) parameters[key] = value;
+                continue parameter;
+              }
+
+              if (code === BSLASH && index < len) {
+                value += header[index++];
+                continue;
+              }
+
+              value += String.fromCharCode(code);
+            }
           }
         }
 
