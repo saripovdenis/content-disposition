@@ -258,6 +258,40 @@ describe('parse(string)', function () {
       );
     });
 
+    it('should parse RFC 8187 language tags', function () {
+      assert.deepEqual(
+        parse("attachment; filename*=UTF-8'en-US'%E2%82%AC%20rates.pdf"),
+        {
+          type: 'attachment',
+          parameters: { filename: '€ rates.pdf' },
+        },
+      );
+      assert.deepEqual(
+        parse("attachment; filename*=UTF-8'zh-Hans'%E2%82%AC%20rates.pdf"),
+        {
+          type: 'attachment',
+          parameters: { filename: '€ rates.pdf' },
+        },
+      );
+      assert.deepEqual(
+        parse("attachment; filename*=UTF-8'de-CH-1996'%E2%82%AC%20rates.pdf"),
+        {
+          type: 'attachment',
+          parameters: { filename: '€ rates.pdf' },
+        },
+      );
+    });
+
+    it('should parse lenient language tags', function () {
+      assert.deepEqual(
+        parse("attachment; filename*=UTF-8'zh_cn'%E2%82%AC%20rates.pdf"),
+        {
+          type: 'attachment',
+          parameters: { filename: '€ rates.pdf' },
+        },
+      );
+    });
+
     it('should prefer extended parameter value', function () {
       assert.deepEqual(
         parse(

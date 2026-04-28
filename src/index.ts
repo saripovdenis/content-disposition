@@ -361,7 +361,7 @@ function qstring(val: unknown): string {
 }
 
 /**
- * Encode a Unicode string for HTTP (RFC 5987).
+ * Encode a Unicode string for HTTP (RFC 8187).
  */
 function ustring(val: unknown): string {
   const str = String(val);
